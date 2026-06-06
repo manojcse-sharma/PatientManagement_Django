@@ -1,0 +1,31 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}AB Hospital - Patient Portal{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="hospital-logo">🏥</div>
+    <h1>AB Hospital</h1>
+    <p>Patient Registration & Verification System</p>
+</div>
+
+<div style="text-align: center; margin-bottom: 30px;">
+    <p style="color: #666; font-size: 15px; line-height: 1.6;">
+        Welcome to AB Hospital's patient management system. Choose an option below to register as a new patient or check your existing registration.
+    </p>
+</div>
+
+<div class="button-group">
+    <a href="{% url 'add_user' %}" class="btn btn-primary" style="grid-column: 1;">
+        📝 Register
+    </a>
+    <a href="{% url 'fetch_user' %}" class="btn btn-primary" style="grid-column: 2;">
+        🔍 Check
+    </a>
+</div>
+
+<div class="info-box" style="margin-top: 30px;">
+    <p><strong>New Patient?</strong> Click the Register button to create your profile in our system.</p>
+    <p style="margin-top: 10px;"><strong>Existing Patient?</strong> Click the Check button to verify your registration using your Unique ID.</p>
+</div>
+{% endblock %}

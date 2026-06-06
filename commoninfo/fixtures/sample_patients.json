@@ -1,0 +1,54 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$390000$XqU7kM7zjVLq$08o1F1/I1eODKX5MNXWc8rHZ0tDntGz1j/0q4JfKwCo=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "PAT000001",
+      "first_name": "Alice",
+      "last_name": "Smith",
+      "email": "alice.smith@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-05-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "commoninfo.userinfo",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "uniqueID": "PAT000001",
+      "dateOfBirth": "1985-07-15",
+      "created_at": "2026-05-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$390000$wXhOqB7x9I2y$9qG0R8k4CXnQ/1VqXl+97CyjNf++YlTPM5gY4fSotn4=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "PAT000002",
+      "first_name": "Bob",
+      "last_name": "Johnson",
+      "email": "bob.johnson@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-05-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "commoninfo.userinfo",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "uniqueID": "PAT000002",
+      "dateOfBirth": "1990-02-20",
+      "created_at": "2026-05-30T00:00:00Z"
+    }
+  }
+]

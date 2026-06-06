@@ -1,0 +1,52 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Check Patient Registration - AB Hospital{% endblock %}
+
+{% block content %}
+<a href="{% url 'index' %}" class="back-link">← Back to Home</a>
+
+<div class="header">
+    <div class="hospital-logo">🔍</div>
+    <h1>Check Registration</h1>
+    <p>Verify your patient details</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="uniqueID">Enter Your Unique ID *</label>
+        <input type="text" id="uniqueID" name="uniqueID" required placeholder="e.g., PAT123456">
+    </div>
+    
+    <button type="submit" class="btn btn-primary btn-full">SEARCH</button>
+</form>
+
+{% if error_message %}
+    <div class="alert alert-error" style="margin-top: 20px;">
+        {{ error_message }}
+    </div>
+{% endif %}
+
+{% if user_data %}
+    <div class="info-box" style="margin-top: 20px; border-left-color: #28a745;">
+        <p><strong>✓ Patient Found!</strong></p>
+        <p style="margin-top: 15px;">
+            <strong>Name:</strong> {{ user_data.name }}
+        </p>
+        <p>
+            <strong>Unique ID:</strong> {{ user_data.uniqueID }}
+        </p>
+        <p>
+            <strong>Date of Birth:</strong> {{ user_data.dateOfBirth }}
+        </p>
+        <p>
+            <strong>Email:</strong> {{ user_data.email }}
+        </p>
+    </div>
+{% endif %}
+
+<div class="link-text" style="margin-top: 20px;">
+    Not registered yet? <a href="{% url 'add_user' %}">Register here</a>
+</div>
+{% endblock %}

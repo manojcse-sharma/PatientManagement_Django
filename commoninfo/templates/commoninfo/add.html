@@ -1,0 +1,53 @@
+{% extends "commoninfo/base.html" %}
+
+{% block title %}Patient Registration - AB Hospital{% endblock %}
+
+{% block content %}
+<a href="{% url 'index' %}" class="back-link">← Back to Home</a>
+
+<div class="header">
+    <div class="hospital-logo">📋</div>
+    <h1>Patient Registration</h1>
+    <p>Register with AB Hospital</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label for="first_name">First Name *</label>
+            <input type="text" id="first_name" name="first_name" required placeholder="Enter first name">
+        </div>
+        <div class="form-group">
+            <label for="last_name">Last Name *</label>
+            <input type="text" id="last_name" name="last_name" required placeholder="Enter last name">
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" required placeholder="Enter email address">
+    </div>
+    
+    <div class="form-group">
+        <label for="uniqueID">Unique ID *</label>
+        <input type="text" id="uniqueID" name="uniqueID" required placeholder="Enter your Unique ID (e.g., PAT123456)">
+    </div>
+    
+    <div class="form-group">
+        <label for="dateOfBirth">Date of Birth *</label>
+        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+    </div>
+    
+    <button type="submit" class="btn btn-primary btn-full">SUBMIT</button>
+</form>
+
+<div class="link-text">
+    Already registered? <a href="{% url 'fetch_user' %}">Check your details here</a>
+</div>
+
+<div class="info-box" style="margin-top: 20px;">
+    <p><strong>Note:</strong> All fields are required. Your Unique ID must be unique in the system.</p>
+</div>
+{% endblock %}
